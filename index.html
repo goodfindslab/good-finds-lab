@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="好物研究所 GOOD FINDS LAB — 不只是尋找便宜，而是幫你解決生活裡的小困擾。從生活痛點出發，精選能解決日常困擾的好物與折扣一次看。" />
+    <meta name="description" content="Q醬的好物研究所 — 店長Q醬（柯基）幫你找解答。不一定要買最貴的，但要買真正能解決問題的。從生活痛點出發精選好物。" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E" />
-    <title>好物研究所 GOOD FINDS LAB｜值得入手的生活好物</title>
+    <title>Q醬的好物研究所｜生活有點麻煩？Q醬幫你找解答！</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -520,15 +520,63 @@
       .price-checked { font-size:.8rem; opacity:.75; margin:.25rem 0 0; }
       .method { max-width:44rem; margin:2.5rem auto 0; padding:0 1rem; line-height:1.7; }
       .method h2 { font-size:1.15rem; }
+      body { background:#FFF6E9; }
+      .q-hero { display:flex; align-items:center; gap:1.5rem; max-width:72rem; margin:0 auto; padding:2.2rem 1.2rem 1.2rem; background:transparent; color:var(--ink); }
+      .q-brand { font-weight:900; color:#E07B2A; letter-spacing:.05em; margin:0 0 .4rem; }
+      .q-hero h1 { font-size:clamp(1.9rem,5vw,3rem); line-height:1.25; margin:0 0 .7rem; }
+      .q-hero .tagline { max-width:34rem; color:#6b5546; }
+      .q-hero-img { width:min(340px,42vw); border-radius:1.6rem; box-shadow:0 12px 32px rgba(224,123,42,.22); }
+      .cta-btn { background:#E07B2A; }
+      .pains,.deals,.about-q,.feedback { max-width:72rem; margin:0 auto; padding:1.2rem; }
+      .pain-row { display:flex; flex-wrap:wrap; gap:.55rem; }
+      .pain-chip { border:1.5px solid #F0C9A0; background:#fff; border-radius:999px; padding:.55rem 1rem; cursor:pointer; font-weight:600; }
+      .pain-chip:hover { background:#FDEBD7; }
+      .cat-shortcuts { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+      .cat-shortcuts button,.cat-shortcuts a { border:none; background:#F7E3CB; color:#7A4A1E; border-radius:.8rem; padding:.55rem 1rem; cursor:pointer; font-weight:700; text-decoration:none; }
+      .card,.weekly-card { border-radius:1.1rem; box-shadow:0 4px 16px rgba(160,100,50,.10); }
+      .discount-badge,.modal-discount { background:#E07B2A; border-radius:999px; }
+      .about-q { display:flex; gap:1.5rem; align-items:center; }
+      .about-q img { width:min(260px,40vw); border-radius:1.4rem; }
+      .q-motto { font-weight:800; color:#C25E14; }
+      .feedback-btns { display:flex; flex-wrap:wrap; gap:.6rem; }
+      .feedback-btns a { background:#fff; border:1.5px solid #F0C9A0; border-radius:999px; padding:.55rem 1.1rem; color:inherit; text-decoration:none; font-weight:600; }
+      .q-empty { width:180px; border-radius:1rem; }
+      @media (max-width:640px){ .q-hero{flex-direction:column-reverse;text-align:center} .q-hero .hero-cta{justify-content:center} .about-q{flex-direction:column;text-align:center} }
     </style>
   </head>
   <body>
-    <header class="hero">
-      <h1>🔍 好物研究所</h1>
-      <p class="en">GOOD FINDS LAB</p>
-      <p class="tagline">每週挑選能解決生活困擾的好物，先看推薦理由，再前往蝦皮購買。</p>
-      <div class="hero-cta"><a class="cta-btn" href="#weekly">逛本週精選</a><a class="cta-btn ghost" href="#grid">看全部好物</a></div>
+    <header class="hero q-hero">
+      <div class="q-hero-text">
+        <p class="q-brand">🐾 Q醬的好物研究所</p>
+        <h1>生活有點麻煩？<br />Q醬幫你找解答！</h1>
+        <p class="tagline">從日常困擾到生活好物，Q醬幫你找到真正值得入手的選擇。不一定要買最貴的，但要買真正能解決問題的。</p>
+        <div class="hero-cta"><a class="cta-btn" href="#pains">依困擾找好物</a><a class="cta-btn ghost" href="#weekly">Q醬精選推薦</a></div>
+      </div>
+      <img class="q-hero-img" src="q-hero.webp" alt="店長Q醬，橘黃白毛柯基揮手歡迎" />
     </header>
+
+    <section class="pains" id="pains" aria-label="生活痛點搜尋">
+      <h2>你現在的困擾是？</h2>
+      <div class="pain-row">
+        <button type="button" class="pain-chip" data-scene="居家收納改善">🏠 房間總是亂糟糟？</button>
+        <button type="button" class="pain-chip" data-scene="懶人生活必備">🧹 每天打掃累到不想動？</button>
+        <button type="button" class="pain-chip" data-scene="租屋族救星">🛏️ 睡覺總是覺得不舒服？</button>
+        <button type="button" class="pain-chip" data-scene="提升生活效率">🎒 出門總是忘東忘西？</button>
+        <button type="button" class="pain-chip" data-query="暖">🥶 冬天冷到不想起床？</button>
+        <button type="button" class="pain-chip" data-scene="廚房生活神器">🍳 下廚像打仗？</button>
+        <button type="button" class="pain-chip" data-cat="寵物">🐶 毛孩照顧好費心？</button>
+      </div>
+      <nav class="cat-shortcuts" aria-label="商品分類捷徑">
+        <button type="button" data-cat="居家生活">居家生活</button>
+        <button type="button" data-cat="3C 科技">3C科技</button>
+        <button type="button" data-scene="廚房生活神器">廚房好物</button>
+        <button type="button" data-cat="生活用品">日常用品</button>
+        <button type="button" data-cat="戶外休閒">戶外旅行</button>
+        <button type="button" data-cat="寵物">寵物生活</button>
+        <button type="button" data-scene="懶人生活必備">懶人神器</button>
+        <a href="#weekly">其他精選好物</a>
+      </nav>
+    </section>
 
     <div class="toolbar">
       <div class="toolbar-inner">
@@ -553,13 +601,34 @@
       <section class="grid" id="grid" aria-label="商品列表"></section>
     </main>
 
+    <section class="deals" id="deals" aria-label="限時優惠專區"></section>
+
+    <section class="about-q" aria-label="認識Q醬">
+      <img src="q-research.webp" alt="Q醬拿放大鏡研究商品" loading="lazy" />
+      <div>
+        <h2>這裡的店長，是一隻認真工作的柯基。</h2>
+        <p>Q醬活潑可愛、有點調皮，貪吃又愛探索新鮮事物，有自己的想法、偶爾有點固執。她每天的工作是把生活裡的小麻煩一件件找出來，再認真研究哪件好物真的能解決——不看評分、不追銷量，只看能不能幫上忙。</p>
+        <p class="q-motto">「不一定要買最貴的，但要買真正能解決問題的。」—— Q醬</p>
+      </div>
+    </section>
+
+    <section class="feedback" aria-label="意見回饋">
+      <h2>跟Q醬說一聲</h2>
+      <p>想許願找商品、回報失效連結或價格問題，都可以寫信給研究所：</p>
+      <div class="feedback-btns">
+        <a href="mailto:muse61639@muse.ai?subject=%E5%A5%BD%E7%89%A9%E8%A8%B1%E9%A1%98">🙏 許願想找的商品</a>
+        <a href="mailto:muse61639@muse.ai?subject=%E5%9B%9E%E5%A0%B1%E5%A4%B1%E6%95%88%E9%80%A3%E7%B5%90%E6%88%96%E5%83%B9%E6%A0%BC%E5%95%8F%E9%A1%8C">🔗 回報失效連結／價格</a>
+        <a href="mailto:muse61639@muse.ai?subject=%E5%85%B6%E4%BB%96%E5%BB%BA%E8%AD%B0">💬 其他建議</a>
+      </div>
+    </section>
+
     <section class="method" aria-label="選品方法">
       <h2>我們怎麼選品</h2>
       <p>好物研究所不以評分或銷量排名選品，而是先問：這件東西解決了什麼生活困擾？每件商品都寫明困擾情境、改善方式與推薦原因，價格與規格來自上架時查閱的蝦皮商品頁，圖片為賣家原始圖片。我們沒有逐件實測，效果因人而異，請以商品頁說明為準；購買、付款與售後皆在蝦皮完成。</p>
     </section>
 
     <footer>
-      <p class="brand">© <span id="year">2027</span> 好物研究所 GOOD FINDS LAB</p>
+      <p class="brand">© <span id="year">2027</span> Q醬的好物研究所 GOOD FINDS LAB</p>
       <p class="fine">本站僅提供商品資訊整理與導購連結，實際交易、付款、出貨、退換貨與售後服務皆由蝦皮賣場處理；商品規格與優惠內容請以蝦皮商品頁公告為準。</p>
       <p class="fine">合作揭露：本站商品連結為導購／聯盟行銷連結，透過連結完成購買時，本站可能獲得分潤或佣金，商品價格不會因此增加。</p>
     </footer>
@@ -780,7 +849,13 @@
         {"name": "finish亮碟 全效合一洗碗錠100顆｜洗碗機專用 官方直營", "category": ["居家生活"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820le-mne3vdtldk3o31", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820le-mne3vdtldk3o31", "https://down-tw.img.susercontent.com/file/tw-11134207-7rasi-m4e6e6aau5ul57", "https://down-tw.img.susercontent.com/file/tw-11134207-7rasm-m4e6e60b8s4ncd", "https://down-tw.img.susercontent.com/file/tw-11134207-81zte-mjs50y1ab7d1be"], "price": 749, "originalPrice": null, "discount": "🎁券後價・100顆大包裝", "sellingPoint": "【你是否也有這個困擾？】\n洗碗機洗完碗盤還是有水漬水垢，還要另外加軟水鹽、亮碟劑，一次補三種好麻煩？\n\n【它能幫你解決什麼？】\n全效合一洗碗錠一顆搞定清潔、軟水、速乾光亮，100 顆大包裝不用常補貨。", "reason": "官方旗艦店直營，券後 $749，家裡有洗碗機的趁大包裝補貨最划算，另有組合包可選。", "url": "https://s.shopee.tw/5VY7ORi2CB", "specs": ["規格：100顆／包、約1.8kg", "產地：波蘭", "香氣：柑橘香"]},
         {"name": "升降床邊桌｜可移動 60/80cm 懶人桌工作桌", "category": ["居家生活"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820l6-moxtjvhhdpn32f", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820l6-moxtjvhhdpn32f", "https://down-tw.img.susercontent.com/file/tw-11134207-81ztn-mibcxy4tf8xwef", "https://down-tw.img.susercontent.com/file/tw-11134207-81ztj-mibdxnbhvpj8fd", "https://down-tw.img.susercontent.com/file/tw-11134207-81ztk-mibd42i650jnaa"], "price": 695, "originalPrice": null, "discount": "🎁券後價", "sellingPoint": "【你是否也有這個困擾？】\n想在床邊或沙發用筆電、吃東西，桌子不是太高就是太矮，姿勢怎麼喬都不對？\n\n【它能幫你解決什麼？】\n高度約 63–90cm 可升降，萬向輪推到哪用到哪，60×40 或 80×40cm 兩種桌面，承重約 50kg。", "reason": "券後 $695，租屋小空間一張桌多用，工作、追劇、吃宵夜都靠它。", "url": "https://s.shopee.tw/6VQeaJmHv0", "specs": ["尺寸：60×40／80×40cm", "高度：約63–90cm", "承重：約50kg、萬向輪"]},
         {"name": "紫外線烘鞋機｜恆溫定時 除臭烘襪 110V", "category": ["生活用品"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-7r990-lxuzbfmpg5rkf2", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-7r990-lxuzbfmpg5rkf2", "https://down-tw.img.susercontent.com/file/tw-11134207-7r991-lxuxb6opm69cd8", "https://down-tw.img.susercontent.com/file/tw-11134207-7r98p-lxuxb7q64rom94", "https://down-tw.img.susercontent.com/file/tw-11134207-7rash-m66illi9czli9b"], "price": 266, "originalPrice": 899, "discount": "🔥3折・現省$633", "sellingPoint": "【你是否也有這個困擾？】\n雨天鞋子濕了隔天還沒乾，穿上去又悶又臭，運動鞋更是洗一次臭三天？\n\n【它能幫你解決什麼？】\n恆溫約 40–60°C 烘乾加紫外線，定時約 120 分鐘，鞋襪一起烘，隔天穿乾爽的鞋出門。", "reason": "$266 起，台灣多雨天氣超實用，家裡一人一雙輪流烘也不心痛。", "url": "https://s.shopee.tw/30qmPu8pfl", "specs": ["電壓：110V、200W", "溫度：約40–60°C", "定時：約120分鐘"]},
-        {"name": "毛天使 寵物足底清潔慕斯150ml｜免沖洗 狗狗洗腳", "category": ["生活用品", "寵物"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820le-moukw1p01c7h7f", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820le-moukw1p01c7h7f", "https://down-tw.img.susercontent.com/file/tw-11134207-820lb-mpm02agum4um76", "https://down-tw.img.susercontent.com/file/tw-11134207-820li-moukw1qhudce44", "https://down-tw.img.susercontent.com/file/tw-11134207-820le-moukw1pa2c5p91"], "price": 370, "originalPrice": 389, "discount": "🔥9.5折・2件9.2折", "sellingPoint": "【你是否也有這個困擾？】\n毛孩散步回來腳掌都是灰和細菌，直接上沙發上床，抱牠又怕髒？\n\n【它能幫你解決什麼？】\n足底清潔慕斯免沖洗，擠出來擦一擦就乾淨，150ml 犬貓通用，另有肉球保養膏可搭配。", "reason": "官方旗艦店，慕斯單瓶 $370，多件還有折扣，散步族每天用得到的消耗品。", "url": "https://s.shopee.tw/4fz0Oz6LVK", "specs": ["容量：150ml", "適用：犬貓通用", "款式：慕斯／保養膏／組合"]}
+        {"name": "毛天使 寵物足底清潔慕斯150ml｜免沖洗 狗狗洗腳", "category": ["生活用品", "寵物"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820le-moukw1p01c7h7f", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820le-moukw1p01c7h7f", "https://down-tw.img.susercontent.com/file/tw-11134207-820lb-mpm02agum4um76", "https://down-tw.img.susercontent.com/file/tw-11134207-820li-moukw1qhudce44", "https://down-tw.img.susercontent.com/file/tw-11134207-820le-moukw1pa2c5p91"], "price": 370, "originalPrice": 389, "discount": "🔥9.5折・2件9.2折", "sellingPoint": "【你是否也有這個困擾？】\n毛孩散步回來腳掌都是灰和細菌，直接上沙發上床，抱牠又怕髒？\n\n【它能幫你解決什麼？】\n足底清潔慕斯免沖洗，擠出來擦一擦就乾淨，150ml 犬貓通用，另有肉球保養膏可搭配。", "reason": "官方旗艦店，慕斯單瓶 $370，多件還有折扣，散步族每天用得到的消耗品。", "url": "https://s.shopee.tw/4fz0Oz6LVK", "specs": ["容量：150ml", "適用：犬貓通用", "款式：慕斯／保養膏／組合"]},
+        {"name": "伸縮高壓水管套裝｜含水槍接頭掛架 澆花洗車", "category": ["戶外休閒"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820l5-mqlcjyhgo4ch8c", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820l5-mqlcjyhgo4ch8c", "https://down-tw.img.susercontent.com/file/tw-11134207-7qul1-lgxgh3jzr8ks90", "https://down-tw.img.susercontent.com/file/tw-11134207-7qul9-lgxgh3jzn588d", "https://down-tw.img.susercontent.com/file/tw-11134207-7qukx-lgxgh3jzu1poa4", "https://down-tw.img.susercontent.com/file/tw-11134207-7qul9-lgxgh3jzvga4c4"], "price": 589, "originalPrice": null, "discount": "🎁券後價・整套含配件", "sellingPoint": "【你是否也有這個困擾？】\n澆花洗車的水管又長又重，收起來打結成一團，下次要用先解結十分鐘？\n\n【它能幫你解決什麼？】\n伸縮水管通水變長、關水縮回，7.5 到 45 米可選，整套含水槍、萬用接頭、掛架和收納袋。", "reason": "Q醬說：陽台和車庫各放一組，澆花洗車不用再拖長水管。7.5 米券後 $589 起，賣場券最高折 $70。", "url": "https://s.shopee.tw/7VJCHMXgdx", "specs": ["長度：7.5／15／30／45米", "材質：TPE＋金屬接頭", "配件：水槍、接頭、掛架、收納袋"]},
+        {"name": "宏晉直立式暖風機｜PTC陶瓷速熱 冷暖兩用 遙控定時", "category": ["居家生活"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820la-mrlbae918snb5a", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820la-mrlbae918snb5a", "https://down-tw.img.susercontent.com/file/tw-11134207-81ztf-mj6qdismmb5v9c", "https://down-tw.img.susercontent.com/file/tw-11134207-81zto-mj6qdismnpqba1"], "price": 2150, "originalPrice": null, "discount": "🎁券後價", "sellingPoint": "【你是否也有這個困擾？】\n冬天房間冷到不想起床，傳統電暖器又占空間、熱得慢？\n\n【它能幫你解決什麼？】\nPTC 陶瓷速熱、70° 擺頭廣角送風，冷暖兩用，觸控加遙控、1–12 小時定時，直立式不占地。", "reason": "Q醬冬天最怕冷，這台券後 $2,150、保固 12 個月，臥室書房都適合。", "url": "https://s.shopee.tw/7Kzm6yTHpC", "specs": ["尺寸：610×190×210mm、3kg", "功率：110V、1200W", "功能：冷暖兩用、擺頭、遙控定時"]},
+        {"name": "3D爆米花發泡筆｜立體泡泡塗鴉 12/24色", "category": ["生活用品"], "image": "https://down-tw.img.susercontent.com/file/sg-11134201-8259m-mx0fveens1zoac", "images": ["https://down-tw.img.susercontent.com/file/sg-11134201-8259m-mx0fveens1zoac", "https://down-tw.img.susercontent.com/file/tw-11134207-820lb-mvbh8lh086pv78", "https://down-tw.img.susercontent.com/file/tw-11134207-820l8-mvbhb0j5kz6017", "https://down-tw.img.susercontent.com/file/tw-11134207-820lb-mvbh8lhd3q4m63", "https://down-tw.img.susercontent.com/file/tw-11134207-820lh-mvbh8lh06s5f4c"], "price": 199, "originalPrice": null, "discount": "🎁券後價", "sellingPoint": "【你是否也有這個困擾？】\n卡片、筆記畫來畫去都平平的，想加點立體感又不會手作？\n\n【它能幫你解決什麼？】\n發泡顏料筆畫完加熱就膨脹成立體泡泡質感，12 色或 24 色、可加購熱風槍套組。", "reason": "Q醬覺得超療癒，12 色券後 $199 起，做卡片、親子手作都好玩。", "url": "https://s.shopee.tw/9fNgtIcIJa", "specs": ["顏色：12色／24色", "套組：可加熱風槍"]},
+        {"name": "OMyCar車用椅背垃圾桶｜皮革掛式 磁吸LED燈", "category": ["戶外休閒"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-7ra0i-mc7aphvv1ve2ec", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-7ra0i-mc7aphvv1ve2ec", "https://down-tw.img.susercontent.com/file/tw-11134207-7ra0o-mc7apn5dcjsad0", "https://down-tw.img.susercontent.com/file/tw-11134207-7ra0h-mc7af40m5ulm76", "https://down-tw.img.susercontent.com/file/tw-11134207-7ra0p-mc7af40w6uju7d", "https://down-tw.img.susercontent.com/file/tw-11134207-7ra0h-mc7af41g4mqya7"], "price": 299, "originalPrice": 699, "discount": "🔥4.3折・現省$400", "sellingPoint": "【你是否也有這個困擾？】\n車上衛生紙、飲料杯、零食包裝到處塞，清車時像考古？\n\n【它能幫你解決什麼？】\n椅背掛式垃圾桶磁吸開口、自帶 LED 燈，後座隨手丟、不用回頭找袋子。", "reason": "Q醬坐車也要乾乾淨淨。$299（原價 $699），官方旗艦店出貨。", "url": "https://s.shopee.tw/W9RyTNduJ", "specs": ["尺寸：280×290mm、235g", "功能：磁吸開口、LED燈"]},
+        {"name": "東元石墨烯居浴電暖器｜防潑水 壁掛桌面兩用", "category": ["居家生活"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820le-mklwj1z61fr604", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820le-mklwj1z61fr604", "https://down-tw.img.susercontent.com/file/tw-11134207-820l5-mklyim7sjr4699", "https://down-tw.img.susercontent.com/file/tw-11134207-820lh-mklwk62xlxxhcc", "https://down-tw.img.susercontent.com/file/tw-11134207-820l6-mklwk632ixhd85", "https://down-tw.img.susercontent.com/file/tw-11134201-820li-mso5f147r1moa1"], "price": 1850, "originalPrice": 2980, "discount": "🔥6.2折・現省$1,130", "sellingPoint": "【你是否也有這個困擾？】\n冬天洗澡前浴室冷到發抖，脫衣服像酷刑？\n\n【它能幫你解決什麼？】\n石墨烯加 PTC 陶瓷發熱、IPX2 防潑水，居浴兩用，桌面或壁掛都可以，附遙控。", "reason": "Q醬洗澡也要暖暖的。$1,850（原價 $2,980），保固 12 個月。", "url": "https://s.shopee.tw/2BHfxbBHZY", "specs": ["功率：110V、1200W", "尺寸：340×103×305mm、1.95kg", "功能：防潑水、遙控、壁掛桌面兩用"]},
+        {"name": "Hysure無線迷你除濕機｜免插電 可重複加熱還原", "category": ["居家生活"], "image": "https://down-tw.img.susercontent.com/file/tw-11134207-820lc-mr2r3uhdehac9c", "images": ["https://down-tw.img.susercontent.com/file/tw-11134207-820lc-mr2r3uhdehac9c", "https://down-tw.img.susercontent.com/file/sg-11134201-22090-y91owizmc1hv0e", "https://down-tw.img.susercontent.com/file/tw-11134207-820l8-mr1etvuxf85g5a", "https://down-tw.img.susercontent.com/file/tw-11134207-820ld-mr1esrw7ln9j27", "https://down-tw.img.susercontent.com/file/tw-11134207-820la-mwuum952reho77"], "price": 488, "originalPrice": null, "discount": "🎁券後價・一入", "sellingPoint": "【你是否也有這個困擾？】\n衣櫃、鞋櫃總是潮潮的有霉味，除濕包用完就丟、一直買？\n\n【它能幫你解決什麼？】\n無線免插電放進衣櫃吸濕，飽和後加熱還原重複使用，適用約 4–6 坪小空間。", "reason": "Q醬的窩也要乾爽。一入券後 $488，官方旗艦店，保固 180 天。", "url": "https://s.shopee.tw/70MviX4755", "specs": ["尺寸：195×45×125mm、800g", "適用：約4–6坪", "備註：無內建電池、加熱還原"]}
       ];
 
       var CATEGORIES = ["全部", "3C 科技", "居家生活", "生活用品", "寵物", "美容保養", "戶外休閒"];
@@ -812,7 +887,13 @@
         "5VY7ORi2CB": ["廚房生活神器", "懶人生活必備"],
         "6VQeaJmHv0": ["懶人生活必備", "租屋族救星", "提升生活效率"],
         "30qmPu8pfl": ["懶人生活必備", "租屋族救星"],
-        "4fz0Oz6LVK": ["毛孩生活好物", "懶人生活必備"]
+        "4fz0Oz6LVK": ["毛孩生活好物", "懶人生活必備"],
+        "7VJCHMXgdx": ["懶人生活必備", "提升生活效率"],
+        "7Kzm6yTHpC": ["租屋族救星", "懶人生活必備"],
+        "9fNgtIcIJa": ["懶人生活必備"],
+        "W9RyTNduJ": ["提升生活效率", "居家收納改善"],
+        "2BHfxbBHZY": ["租屋族救星", "懶人生活必備"],
+        "70MviX4755": ["居家收納改善", "租屋族救星", "懶人生活必備"]
       };
 
       var gridEl = document.getElementById("grid");
@@ -893,12 +974,45 @@
               '<p class="r-name">' + escapeHtml(r.q.name) + "</p></button>";
           }).join("") + "</div></section>";
       }
+      function renderDeals() {
+        var deals = PRODUCTS.filter(function (p) { return p.discount && p.discount.indexOf("🔥") !== -1; }).slice(0, 8);
+        var el = document.getElementById("deals");
+        if (!deals.length) { el.style.display = "none"; return; }
+        el.innerHTML = '<h2>🔥 限時優惠專區</h2><p class="sub">Q醬發現這些正在折扣中，優惠以蝦皮商品頁為準。</p><div class="weekly-row">' +
+          deals.map(function (p) {
+            return '<button type="button" class="weekly-card" data-weekly="' + PRODUCTS.indexOf(p) + '">' +
+              '<img src="' + escapeHtml(productImages(p)[0] || "") + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
+              '<span class="w-body"><p class="w-name">' + escapeHtml(p.name.split("｜")[0]) + '</p>' +
+              '<p class="w-pain">' + escapeHtml(p.discount) + '</p>' +
+              '<p class="w-price">NT$' + money(p.price) + " 起</p></span></button>";
+          }).join("") + "</div>";
+      }
+      function applyFilter(kind, value) {
+        state.query = ""; searchEl.value = "";
+        state.category = "全部"; state.scene = "全部情境";
+        if (kind === "cat") state.category = value;
+        if (kind === "scene") state.scene = value;
+        if (kind === "query") { state.query = value; searchEl.value = value; }
+        renderPills(); render();
+        document.getElementById("grid").scrollIntoView({ behavior: "smooth" });
+      }
+      document.querySelectorAll(".pain-chip, .cat-shortcuts button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (btn.dataset.cat) applyFilter("cat", btn.dataset.cat);
+          else if (btn.dataset.scene) applyFilter("scene", btn.dataset.scene);
+          else if (btn.dataset.query) applyFilter("query", btn.dataset.query);
+        });
+      });
+      document.getElementById("deals").addEventListener("click", function (e) {
+        var card = e.target.closest("[data-weekly]"); if (!card) return;
+        openModal(PRODUCTS[Number(card.dataset.weekly)]);
+      });
       function renderWeekly() {
         var now = new Date();
         var week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 604800000);
         var picks = [];
         for (var i = 0; i < Math.min(4, PRODUCTS.length); i++) picks.push(PRODUCTS[(week * 4 + i) % PRODUCTS.length]);
-        weeklyEl.innerHTML = "<h2>本週發現好物</h2><p class=\"sub\">每週輪替精選，先從生活困擾開始逛。</p><div class=\"weekly-row\">" +
+        weeklyEl.innerHTML = "<h2>🐾 Q醬精選推薦</h2><p class=\"sub\">Q醬每週輪替挑選，先從生活困擾開始逛。</p><div class=\"weekly-row\">" +
           picks.map(function (p) {
             return '<button type="button" class="weekly-card" data-weekly="' + PRODUCTS.indexOf(p) + '">' +
               '<img src="' + escapeHtml(productImages(p)[0] || "") + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
@@ -967,16 +1081,17 @@
           list = list.slice().sort(function (a, b) { return b.price - a.price; });
         }
 
-        weeklyEl.style.display = (state.category !== "全部" || q) ? "none" : "";
+        weeklyEl.style.display = (state.category !== "全部" || state.scene !== "全部情境" || q) ? "none" : "";
         countEl.innerHTML = "共 <strong>" + list.length + "</strong> 件好物" +
           (state.category !== "全部" ? ' <button type="button" class="filter-chip" data-clear="cat">分類：' + escapeHtml(state.category) + " ×</button>" : "") +
+          (state.scene !== "全部情境" ? ' <button type="button" class="filter-chip" data-clear="scene">困擾：' + escapeHtml(state.scene) + " ×</button>" : "") +
           (q ? ' <button type="button" class="filter-chip" data-clear="query">關鍵字：' + escapeHtml(state.query.trim()) + " ×</button>" : "");
 
         if (!list.length) {
           gridEl.innerHTML =
             '<div class="empty">' +
-              '<p class="big">🧺</p>' +
-              "<p>找不到符合的好物，換個關鍵字或分類試試。</p>" +
+              '<img class="q-empty" src="q-sad.webp" alt="Q醬找不到商品的失落表情" />' +
+              "<p>Q醬翻遍研究所也找不到這件…換個關鍵字或分類試試，或到下方許願讓Q醬去找。</p>" +
               '<button type="button" id="clear-filters">清除搜尋與分類</button>' +
             "</div>";
           document.getElementById("clear-filters").addEventListener("click", function () {
@@ -1188,6 +1303,7 @@
         var chip = e.target.closest("[data-clear]"); if (!chip) return;
         if (chip.dataset.clear === "cat") { state.category = "全部"; renderPills(); }
         if (chip.dataset.clear === "query") { state.query = ""; searchEl.value = ""; }
+        if (chip.dataset.clear === "scene") { state.scene = "全部情境"; }
         render();
       });
       searchEl.addEventListener("input", function () {
@@ -1226,6 +1342,7 @@
       renderPills();
       document.getElementById("year").textContent = new Date().getFullYear();
       renderWeekly();
+      renderDeals();
       render();
       openFromHash();
     </script>
