@@ -1016,8 +1016,9 @@
         var now = new Date();
         var week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 604800000);
         var picks = [];
-        for (var i = 0; i < Math.min(4, PRODUCTS.length); i++) picks.push(PRODUCTS[(week * 4 + i) % PRODUCTS.length]);
-        weeklyEl.innerHTML = "<h2>🐾 Q醬精選推薦</h2><p class=\"sub\">Q醬每週輪替挑選，先從生活困擾開始逛。</p><div class=\"weekly-row\">" +
+        var pets = PRODUCTS.filter(function (p) { return categoriesOf(p).includes("寵物"); });
+        for (var i = 0; i < Math.min(4, pets.length); i++) picks.push(pets[(week + i) % pets.length]);
+        weeklyEl.innerHTML = "<h2>🐾 Q醬精選推薦</h2><p class=\"sub\">Q醬親自挑的毛孩好物，每週輪替。</p><div class=\"weekly-row\">" +
           picks.map(function (p) {
             return '<button type="button" class="weekly-card" data-weekly="' + PRODUCTS.indexOf(p) + '">' +
               '<img src="' + escapeHtml(productImages(p)[0] || "") + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
