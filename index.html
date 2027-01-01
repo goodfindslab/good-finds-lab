@@ -458,6 +458,33 @@
       }
       .buy-btn:hover, .buy-btn:focus-visible { filter: brightness(1.08); }
 
+      /* ---------- 情境分類 / 本週發現 / 分享 / 相關推薦 ---------- */
+      .scene-label { margin:.7rem 0 0; font-size:.8rem; font-weight:900; color:var(--muted); }
+      .scene-pills { margin-top:.35rem; }
+      .scene-pills .pill { font-size:.85rem; padding:.3rem .8rem; min-height:2.25rem; }
+      .weekly { margin:0 0 1.6rem; background:#fff; border:1px solid var(--line); border-radius:1.1rem; padding:1rem; }
+      .weekly h2 { margin:0; font-size:1.15rem; font-weight:900; color:var(--brand-dark); }
+      .weekly .sub { margin:.25rem 0 .8rem; color:var(--muted); font-size:.88rem; }
+      .weekly-row { display:grid; grid-template-columns:repeat(2,1fr); gap:.8rem; }
+      @media (min-width:720px){ .weekly-row{ grid-template-columns:repeat(4,1fr);} }
+      .weekly-card { border:1px solid var(--line); border-radius:.9rem; overflow:hidden; background:#fff; cursor:pointer; text-align:left; padding:0; }
+      .weekly-card img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+      .weekly-card .w-body { padding:.55rem .65rem .7rem; }
+      .weekly-card .w-pain { margin:0; font-size:.82rem; font-weight:700; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .weekly-card .w-price { margin:.35rem 0 0; color:var(--price); font-weight:900; }
+      .share-box { margin:1.1rem 0 0; background:#fdf1e7; border-radius:.9rem; padding:.85rem .9rem; }
+      .share-box h3 { margin:0 0 .55rem; font-size:1rem; font-weight:900; }
+      .share-btns { display:flex; flex-wrap:wrap; gap:.5rem; }
+      .share-btn { border:1.5px solid #f3c3ab; background:#fff; color:var(--brand-dark); font-weight:800; border-radius:999px; padding:.45rem .95rem; cursor:pointer; text-decoration:none; font-size:.9rem; min-height:2.5rem; display:inline-flex; align-items:center; }
+      .share-btn.primary { background:linear-gradient(135deg,#f06423,#e63c14); color:#fff; border-color:transparent; }
+      .related { margin:1.2rem 0 0; }
+      .related h3 { margin:0 0 .6rem; font-size:1rem; font-weight:900; }
+      .related-row { display:grid; grid-template-columns:repeat(3,1fr); gap:.6rem; }
+      .related-card { border:1px solid var(--line); border-radius:.8rem; overflow:hidden; background:#fff; cursor:pointer; text-align:left; padding:0; }
+      .related-card img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; }
+      .related-card .r-name { margin:0; padding:.45rem .55rem .55rem; font-size:.78rem; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .disclosure { margin:1rem 0 0; font-size:.8rem; color:var(--muted); }
+
       /* ---------- 頁尾 ---------- */
       footer {
         background: #33231c;
@@ -492,10 +519,13 @@
           </select>
         </div>
         <nav class="pills" id="pills" aria-label="商品分類"></nav>
+        <p class="scene-label">依生活情境找</p>
+        <nav class="pills scene-pills" id="scene-pills" aria-label="生活情境分類"></nav>
       </div>
     </div>
 
     <main>
+      <section class="weekly" id="weekly" aria-label="本週發現好物"></section>
       <p class="count" id="count" aria-live="polite"></p>
       <section class="grid" id="grid" aria-label="商品列表"></section>
     </main>
@@ -503,6 +533,7 @@
     <footer>
       <p class="brand">© 2026 好物研究所 GOOD FINDS LAB</p>
       <p class="fine">本站僅提供商品資訊整理與導購連結，實際交易、付款、出貨、退換貨與售後服務皆由蝦皮賣場處理；商品規格與優惠內容請以蝦皮商品頁公告為準。</p>
+      <p class="fine">合作揭露：本站商品連結為導購／聯盟行銷連結，透過連結完成購買時，本站可能獲得分潤或佣金，商品價格不會因此增加。</p>
     </footer>
 
     <!-- 商品詳情彈窗（手機底部抽屜／桌機置中） -->
@@ -741,11 +772,32 @@
 
       var CATEGORIES = ["全部", "3C 科技", "居家生活", "生活用品", "寵物", "美容保養", "戶外休閒"];
 
-      var state = { query: "", category: "全部", sort: "default" };
+      var state = { query: "", category: "全部", scene: "全部情境", sort: "default" };
+      var SCENES = ["全部情境", "懶人生活必備", "租屋族救星", "居家收納改善", "廚房生活神器", "毛孩生活好物", "提升生活效率"];
+      var SCENES_BY_CODE = {
+        "7pw1G909fY": ["懶人生活必備", "居家收納改善"],
+        "2gDvELHQee": ["毛孩生活好物", "懶人生活必備", "提升生活效率"],
+        "7Kzkn8goD9": ["提升生活效率", "租屋族救星"],
+        "A00Vy40yy8": ["租屋族救星", "懶人生活必備"],
+        "9fNfZV1B2b": ["提升生活效率", "懶人生活必備"],
+        "1qeoF8BYnO": ["廚房生活神器", "懶人生活必備"],
+        "50bq132NHx": ["懶人生活必備", "提升生活效率"],
+        "8VBiBRlOFH": ["懶人生活必備", "居家收納改善", "租屋族救星"],
+        "3qPsebGIwG": ["租屋族救星", "提升生活效率"],
+        "50bq2mO7J1": ["提升生活效率", "懶人生活必備"],
+        "4B2j3JhPSn": ["懶人生活必備"],
+        "7VJB1Ulvq6": ["租屋族救星", "居家收納改善", "懶人生活必備"],
+        "9V4FPC7kYP": ["懶人生活必備", "提升生活效率"],
+        "1LiXgCu6TS": ["廚房生活神器", "租屋族救星", "懶人生活必備"],
+        "50bq2yXm5U": ["廚房生活神器", "提升生活效率"],
+        "2Lb4s7TW2m": ["懶人生活必備"]
+      };
 
       var gridEl = document.getElementById("grid");
       var countEl = document.getElementById("count");
       var pillsEl = document.getElementById("pills");
+      var scenePillsEl = document.getElementById("scene-pills");
+      var weeklyEl = document.getElementById("weekly");
       var searchEl = document.getElementById("search");
       var sortEl = document.getElementById("sort");
       var overlayEl = document.getElementById("modal-overlay");
@@ -774,6 +826,70 @@
       function categoriesOf(p) {
         if (Array.isArray(p.category)) return p.category;
         return p.category ? [p.category] : [];
+      }
+
+      function scenesOf(p) {
+        if (Array.isArray(p.scenes) && p.scenes.length) return p.scenes;
+        var code = (p.url || "").split("/").pop();
+        return SCENES_BY_CODE[code] || [];
+      }
+      function painOf(p) {
+        var t = (p.sellingPoint || "").replace("【你是否也有這個困擾？】", "").trim();
+        return t.split("\n")[0].trim();
+      }
+      function productLink(p) {
+        return location.origin + location.pathname + "#product=" + PRODUCTS.indexOf(p);
+      }
+      function shareText(p) {
+        return "你也有這個困擾嗎？" + painOf(p) + " 我在好物研究所看到這個解法，分享給你：" + p.name.split("｜")[0];
+      }
+      function shareHtml(p) {
+        var link = productLink(p), text = shareText(p);
+        var line = "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(text);
+        var threads = "https://www.threads.net/intent/post?text=" + encodeURIComponent(text + " " + link);
+        var fb = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(link) + "&quote=" + encodeURIComponent(text);
+        return '<section class="share-box"><h3>分享給朋友</h3><div class="share-btns">' +
+          '<button type="button" class="share-btn primary" id="share-native">分享…</button>' +
+          '<a class="share-btn" href="' + escapeHtml(line) + '" target="_blank" rel="noopener">LINE</a>' +
+          '<a class="share-btn" href="' + escapeHtml(threads) + '" target="_blank" rel="noopener">Threads</a>' +
+          '<a class="share-btn" href="' + escapeHtml(fb) + '" target="_blank" rel="noopener">Facebook</a>' +
+          '<button type="button" class="share-btn" id="share-copy">複製連結</button>' +
+          '</div></section>';
+      }
+      function relatedHtml(p) {
+        var mine = scenesOf(p), cats = categoriesOf(p);
+        var rel = PRODUCTS.filter(function (q) { return q !== p; }).map(function (q) {
+          var score = scenesOf(q).filter(function (x) { return mine.includes(x); }).length * 2 +
+            categoriesOf(q).filter(function (x) { return cats.includes(x); }).length;
+          return { q: q, score: score };
+        }).filter(function (r) { return r.score > 0; })
+          .sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+        if (!rel.length) return "";
+        return '<section class="related"><h3>你可能也需要</h3><div class="related-row">' +
+          rel.map(function (r) {
+            return '<button type="button" class="related-card" data-related="' + PRODUCTS.indexOf(r.q) + '">' +
+              '<img src="' + escapeHtml(productImages(r.q)[0] || "") + '" alt="" loading="lazy" />' +
+              '<p class="r-name">' + escapeHtml(r.q.name) + "</p></button>";
+          }).join("") + "</div></section>";
+      }
+      function renderScenes() {
+        scenePillsEl.innerHTML = SCENES.map(function (sc) {
+          var active = sc === state.scene ? " active" : "";
+          return '<button type="button" class="pill' + active + '" data-scene="' + escapeHtml(sc) + '" aria-pressed="' + (sc === state.scene) + '">' + escapeHtml(sc) + "</button>";
+        }).join("");
+      }
+      function renderWeekly() {
+        var now = new Date();
+        var week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 604800000);
+        var picks = [];
+        for (var i = 0; i < Math.min(4, PRODUCTS.length); i++) picks.push(PRODUCTS[(week * 4 + i) % PRODUCTS.length]);
+        weeklyEl.innerHTML = "<h2>本週發現好物</h2><p class=\"sub\">每週輪替精選，先從生活困擾開始逛。</p><div class=\"weekly-row\">" +
+          picks.map(function (p) {
+            return '<button type="button" class="weekly-card" data-weekly="' + PRODUCTS.indexOf(p) + '">' +
+              '<img src="' + escapeHtml(productImages(p)[0] || "") + '" alt="' + escapeHtml(p.name) + '" loading="lazy" />' +
+              '<span class="w-body"><p class="w-pain">' + escapeHtml(painOf(p)) + '</p>' +
+              '<p class="w-price">NT$' + money(p.price) + " 起</p></span></button>";
+          }).join("") + "</div>";
       }
 
       function categoryTagsHtml(p) {
@@ -824,6 +940,7 @@
         var list = PRODUCTS.filter(function (p) {
           var inCat = state.category === "全部" || categoriesOf(p).includes(state.category);
           if (!inCat) return false;
+          if (state.scene !== "全部情境" && !scenesOf(p).includes(state.scene)) return false;
           if (!q) return true;
           var hay = (p.name + " " + categoriesOf(p).join(" ") + " " + p.sellingPoint + " " + p.reason).toLowerCase();
           return hay.indexOf(q) !== -1;
@@ -836,7 +953,8 @@
         }
 
         countEl.innerHTML = "共 <strong>" + list.length + "</strong> 件好物" +
-          (state.category !== "全部" ? "（" + escapeHtml(state.category) + "）" : "");
+          (state.category !== "全部" ? "（" + escapeHtml(state.category) + "）" : "") +
+          (state.scene !== "全部情境" ? "（" + escapeHtml(state.scene) + "）" : "");
 
         if (!list.length) {
           gridEl.innerHTML =
@@ -848,8 +966,10 @@
           document.getElementById("clear-filters").addEventListener("click", function () {
             state.query = "";
             state.category = "全部";
+            state.scene = "全部情境";
             searchEl.value = "";
             renderPills();
+            renderScenes();
             render();
           });
           return;
@@ -937,6 +1057,9 @@
               '<p class="modal-selling">' + escapeHtml(p.sellingPoint) + "</p>" +
               reason +
               specsHtml(p) +
+              shareHtml(p) +
+              relatedHtml(p) +
+              '<p class="disclosure">合作揭露：購買按鈕為導購／聯盟行銷連結，透過連結完成購買時，本站可能獲得分潤或佣金，商品價格不會因此增加。</p>' +
             "</div>" +
           "</div>" +
           '<div class="modal-footer">' +
@@ -951,6 +1074,27 @@
         lastFocused = document.activeElement;
         overlayEl.hidden = false;
         document.body.classList.add("modal-open");
+        if (location.hash !== "#product=" + PRODUCTS.indexOf(p)) {
+          history.replaceState(null, "", "#product=" + PRODUCTS.indexOf(p));
+        }
+        var nativeBtn = document.getElementById("share-native");
+        if (nativeBtn) nativeBtn.addEventListener("click", function () {
+          var data = { title: p.name, text: shareText(p), url: productLink(p) };
+          if (navigator.share) { navigator.share(data).catch(function () {}); }
+          else if (navigator.clipboard) { navigator.clipboard.writeText(data.text + " " + data.url); nativeBtn.textContent = "已複製"; }
+        });
+        var copyBtn = document.getElementById("share-copy");
+        if (copyBtn) copyBtn.addEventListener("click", function () {
+          var done = function () { copyBtn.textContent = "已複製連結"; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(productLink(p)).then(done, done);
+          else { var ta = document.createElement("textarea"); ta.value = productLink(p); document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
+        });
+        Array.prototype.forEach.call(modalEl.querySelectorAll("[data-related]"), function (btn) {
+          btn.addEventListener("click", function () {
+            var q = PRODUCTS[Number(btn.getAttribute("data-related"))];
+            if (q) { openModal(q); var sc = modalEl.querySelector(".modal-scroll"); if (sc) sc.scrollTop = 0; }
+          });
+        });
         document.getElementById("modal-close").focus();
 
         document.getElementById("modal-close").addEventListener("click", closeModal);
@@ -994,6 +1138,7 @@
 
       function closeModal() {
         overlayEl.hidden = true;
+        if (location.hash.indexOf("#product=") === 0) history.replaceState(null, "", location.pathname + location.search);
         modalEl.innerHTML = "";
         document.body.classList.remove("modal-open");
         if (lastFocused && lastFocused.focus) lastFocused.focus();
@@ -1041,8 +1186,34 @@
         render();
       });
 
+      scenePillsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-scene]");
+        if (!btn) return;
+        state.scene = btn.getAttribute("data-scene");
+        renderScenes();
+        render();
+      });
+
+      weeklyEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-weekly]");
+        if (!btn) return;
+        var p = PRODUCTS[Number(btn.getAttribute("data-weekly"))];
+        if (p) openModal(p);
+      });
+
+      function openFromHash() {
+        var m = location.hash.match(/^#product=(\d+)$/);
+        if (!m) return;
+        var p = PRODUCTS[Number(m[1])];
+        if (p) openModal(p);
+      }
+      window.addEventListener("hashchange", openFromHash);
+
       renderPills();
+      renderScenes();
+      renderWeekly();
       render();
+      openFromHash();
     </script>
   </body>
 </html>
