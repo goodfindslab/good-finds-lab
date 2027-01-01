@@ -459,9 +459,6 @@
       .buy-btn:hover, .buy-btn:focus-visible { filter: brightness(1.08); }
 
       /* ---------- 情境分類 / 本週發現 / 分享 / 相關推薦 ---------- */
-      .scene-label { margin:.7rem 0 0; font-size:.8rem; font-weight:900; color:var(--muted); }
-      .scene-pills { margin-top:.35rem; }
-      .scene-pills .pill { font-size:.85rem; padding:.3rem .8rem; min-height:2.25rem; }
       .weekly { margin:0 0 1.6rem; background:#fff; border:1px solid var(--line); border-radius:1.1rem; padding:1rem; }
       .weekly h2 { margin:0; font-size:1.15rem; font-weight:900; color:var(--brand-dark); }
       .weekly .sub { margin:.25rem 0 .8rem; color:var(--muted); font-size:.88rem; }
@@ -538,8 +535,6 @@
           </select>
         </div>
         <nav class="pills" id="pills" aria-label="商品分類"></nav>
-        <p class="scene-label">依生活情境找</p>
-        <nav class="pills scene-pills" id="scene-pills" aria-label="生活情境分類"></nav>
       </div>
     </div>
 
@@ -815,7 +810,6 @@
       var gridEl = document.getElementById("grid");
       var countEl = document.getElementById("count");
       var pillsEl = document.getElementById("pills");
-      var scenePillsEl = document.getElementById("scene-pills");
       var weeklyEl = document.getElementById("weekly");
       var searchEl = document.getElementById("search");
       var sortEl = document.getElementById("sort");
@@ -890,12 +884,6 @@
               '<img src="' + escapeHtml(productImages(r.q)[0] || "") + '" alt="" loading="lazy" />' +
               '<p class="r-name">' + escapeHtml(r.q.name) + "</p></button>";
           }).join("") + "</div></section>";
-      }
-      function renderScenes() {
-        scenePillsEl.innerHTML = SCENES.map(function (sc) {
-          var active = sc === state.scene ? " active" : "";
-          return '<button type="button" class="pill' + active + '" data-scene="' + escapeHtml(sc) + '" aria-pressed="' + (sc === state.scene) + '">' + escapeHtml(sc) + "</button>";
-        }).join("");
       }
       function renderWeekly() {
         var now = new Date();
@@ -988,7 +976,6 @@
             state.scene = "全部情境";
             searchEl.value = "";
             renderPills();
-            renderScenes();
             render();
           });
           return;
@@ -1205,14 +1192,6 @@
         render();
       });
 
-      scenePillsEl.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-scene]");
-        if (!btn) return;
-        state.scene = btn.getAttribute("data-scene");
-        renderScenes();
-        render();
-      });
-
       weeklyEl.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-weekly]");
         if (!btn) return;
@@ -1229,7 +1208,6 @@
       window.addEventListener("hashchange", openFromHash);
 
       renderPills();
-      renderScenes();
       renderWeekly();
       render();
       openFromHash();
