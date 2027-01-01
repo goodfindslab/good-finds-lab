@@ -542,6 +542,7 @@
       .feedback-btns a { background:#fff; border:1.5px solid #F0C9A0; border-radius:999px; padding:.55rem 1.1rem; color:inherit; text-decoration:none; font-weight:600; }
       .q-empty { width:180px; border-radius:1rem; }
       @media (max-width:640px){ .q-hero{flex-direction:column-reverse;text-align:center} .q-hero .hero-cta{justify-content:center} .about-q{flex-direction:column;text-align:center} }
+      .sold { margin:.3rem 0 0; font-weight:800; color:#C25E14; font-size:.9rem; }
     </style>
   </head>
   <body>
@@ -920,6 +921,7 @@
         return p.category ? [p.category] : [];
       }
 
+      function soldOf(p) { var m = (p.url || "").match(/s\.shopee\.tw\/([A-Za-z0-9]+)/); return m ? SOLD_BY_CODE[m[1]] : null; }
       function scenesOf(p) {
         if (Array.isArray(p.scenes) && p.scenes.length) return p.scenes;
         var code = (p.url || "").split("/").pop();
@@ -1049,6 +1051,7 @@
                 '<span class="price-note">起</span>' +
                 original +
               "</div>" +
+              (soldOf(p) ? '<p class="sold">🔥 蝦皮已售出 ' + escapeHtml(soldOf(p)) + "</p>" : "") +
             "</div>" +
           "</article>"
         );
@@ -1174,6 +1177,7 @@
                 '<span class="price-note">起</span>' +
                 original + discountTag +
               "</div>" +
+              (soldOf(p) ? '<p class="sold modal-sold">🔥 蝦皮已售出 ' + escapeHtml(soldOf(p)) + "（2027/01/01 查閱）</p>" : "") +
               '<p class="price-checked">價格為上架查閱時（2026/12/31–2027/01/01）顯示，實際售價與優惠以蝦皮商品頁為準。</p>' +
               '<p class="modal-selling">' + escapeHtml(p.sellingPoint) + "</p>" +
               reason +
