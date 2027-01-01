@@ -545,7 +545,7 @@
     </main>
 
     <footer>
-      <p class="brand">© 2026 好物研究所 GOOD FINDS LAB</p>
+      <p class="brand">© <span id="year">2027</span> 好物研究所 GOOD FINDS LAB</p>
       <p class="fine">本站僅提供商品資訊整理與導購連結，實際交易、付款、出貨、退換貨與售後服務皆由蝦皮賣場處理；商品規格與優惠內容請以蝦皮商品頁公告為準。</p>
       <p class="fine">合作揭露：本站商品連結為導購／聯盟行銷連結，透過連結完成購買時，本站可能獲得分潤或佣金，商品價格不會因此增加。</p>
     </footer>
@@ -1208,6 +1208,7 @@
       window.addEventListener("hashchange", openFromHash);
 
       renderPills();
+      document.getElementById("year").textContent = new Date().getFullYear();
       renderWeekly();
       render();
       openFromHash();
