@@ -496,6 +496,25 @@
       footer .brand { margin: 0; font-weight: 900; font-size: 1.05rem; color: #fff; }
       footer p { margin: .7rem auto 0; max-width: 46rem; }
       footer .fine { color: #bfa79a; font-size: .8rem; }
+    
+      /* Taste Skill 試作：編輯排版方向，拿掉漸層與卡片套卡片 */
+      body { background:#f7f3ec; }
+      .hero { background:#f7f3ec; color:var(--ink); text-align:left; padding:2.6rem 1.25rem 1.6rem; border-bottom:2px solid var(--ink); }
+      .hero h1 { letter-spacing:0; font-size:clamp(2.4rem,9vw,4.2rem); }
+      .hero .en { color:var(--brand); letter-spacing:.3em; text-indent:0; }
+      .hero .tagline { margin-left:0; font-size:1.15rem; font-weight:700; }
+      .toolbar { background:rgba(247,243,236,.96); }
+      .pill { border-radius:.4rem; border-color:#d8c9b8; }
+      .pill.active { background:var(--ink); }
+      .card,.weekly-card,.related-card { border-radius:.4rem; box-shadow:none; }
+      .card:hover { transform:none; box-shadow:none; border-color:var(--ink); }
+      .weekly { background:transparent; border:none; border-bottom:1px solid #d8c9b8; border-radius:0; padding:0 0 1.4rem; }
+      .weekly h2 { color:var(--ink); font-size:1.4rem; }
+      .discount-badge,.modal-discount { background:var(--ink); border-radius:.3rem; box-shadow:none; }
+      .card-cat { background:transparent; border:1px solid #d8c9b8; border-radius:.3rem; }
+      .share-box,.modal-reason { background:#efe7da; border-radius:.4rem; }
+      .share-btn { border-radius:.4rem; }
+      .share-btn.primary,.buy-btn { background:var(--brand); }
     </style>
   </head>
   <body>
